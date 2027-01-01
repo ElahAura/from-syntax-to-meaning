@@ -2,7 +2,7 @@
 
 This map identifies the sources behind the project and the files in which the ideas can be inspected. The labels in square brackets correspond to entries in the [BibTeX bibliography](../references.bib). The specific editions matter because the course pages and book drafts span several years.
 
-The [2021 Semantic Theory overview](https://www.coli.uni-saarland.de/courses/semantics-21/contents/) by Venhuizen and Brouwer [bib:saarland2021] provided a study framework. The project follows selected topics from public materials. It carries no course credit or institutional endorsement. Later lecture editions are identified separately.
+The [2021 Semantic Theory overview](https://www.coli.uni-saarland.de/courses/semantics-21/contents/) by Venhuizen and Brouwer [bib:saarland2021] provided a study framework. The project follows selected topics from public materials. 
 
 ## Foundations
 
