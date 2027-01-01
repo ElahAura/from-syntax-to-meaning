@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="title description">
+<title id="title">One additional reading fact changes the shared-book interpretation</title>
+<desc id="description">In W07 Alice reads Atlas and Bob reads Dune. In W08 Bob also reads Atlas. Both worlds satisfy the each-student reading. Only W08 has a shared book.</desc>
+<rect width="1000" height="340" rx="18" fill="#112f38"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#f7fbfa">
+<line x1="500" y1="30" x2="500" y2="310" stroke="#476069" stroke-width="1" stroke-linecap="round"/>
+<text x="34" y="52" fill="#92e0cc" font-size="19" font-weight="700" text-anchor="start">W07</text>
+<text x="110" y="53" fill="#f7fbfa" font-size="25" font-weight="700" text-anchor="start">Different books</text>
+<line x1="138" y1="106" x2="360" y2="106" stroke="#96dacb" stroke-width="4" stroke-linecap="round"/>
+<line x1="138" y1="174" x2="360" y2="174" stroke="#96dacb" stroke-width="4" stroke-linecap="round"/>
+<text x="111" y="113" fill="#f7fbfa" font-size="20" font-weight="400" text-anchor="end">Alice</text>
+<text x="386" y="113" fill="#f7fbfa" font-size="20" font-weight="400" text-anchor="start">Atlas</text>
+<circle cx="138" cy="106" r="7" fill="#f7fbfa"/>
+<circle cx="360" cy="106" r="7" fill="#f7fbfa"/>
+<text x="111" y="181" fill="#f7fbfa" font-size="20" font-weight="400" text-anchor="end">Bob</text>
+<text x="386" y="181" fill="#f7fbfa" font-size="20" font-weight="400" text-anchor="start">Dune</text>
+<circle cx="138" cy="174" r="7" fill="#f7fbfa"/>
+<circle cx="360" cy="174" r="7" fill="#f7fbfa"/>
+<line x1="34" y1="213" x2="464" y2="213" stroke="#476069" stroke-width="1" stroke-linecap="round"/>
+<text x="34" y="253" fill="#f7fbfa" font-size="19" font-weight="400" text-anchor="start">Each reads a book</text>
+<text x="464" y="253" fill="#99ebd1" font-size="18" font-weight="700" text-anchor="end">TRUE</text>
+<text x="34" y="298" fill="#f7fbfa" font-size="19" font-weight="400" text-anchor="start">Both read the same book</text>
+<text x="464" y="298" fill="#ffd28b" font-size="18" font-weight="700" text-anchor="end">FALSE</text>
+<text x="534" y="52" fill="#92e0cc" font-size="19" font-weight="700" text-anchor="start">W08</text>
+<text x="610" y="53" fill="#f7fbfa" font-size="25" font-weight="700" text-anchor="start">A shared book</text>
+<line x1="638" y1="106" x2="860" y2="106" stroke="#96dacb" stroke-width="4" stroke-linecap="round"/>
+<line x1="638" y1="174" x2="860" y2="106" stroke="#ffd28b" stroke-width="4" stroke-linecap="round"/>
+<line x1="638" y1="174" x2="860" y2="174" stroke="#96dacb" stroke-width="4" stroke-linecap="round"/>
+<text x="611" y="113" fill="#f7fbfa" font-size="20" font-weight="400" text-anchor="end">Alice</text>
+<text x="886" y="113" fill="#f7fbfa" font-size="20" font-weight="400" text-anchor="start">Atlas</text>
+<circle cx="638" cy="106" r="7" fill="#f7fbfa"/>
+<circle cx="860" cy="106" r="7" fill="#f7fbfa"/>
+<text x="611" y="181" fill="#f7fbfa" font-size="20" font-weight="400" text-anchor="end">Bob</text>
+<text x="886" y="181" fill="#f7fbfa" font-size="20" font-weight="400" text-anchor="start">Dune</text>
+<circle cx="638" cy="174" r="7" fill="#f7fbfa"/>
+<circle cx="860" cy="174" r="7" fill="#f7fbfa"/>
+<line x1="534" y1="213" x2="964" y2="213" stroke="#476069" stroke-width="1" stroke-linecap="round"/>
+<text x="534" y="253" fill="#f7fbfa" font-size="19" font-weight="400" text-anchor="start">Each reads a book</text>
+<text x="964" y="253" fill="#99ebd1" font-size="18" font-weight="700" text-anchor="end">TRUE</text>
+<text x="534" y="298" fill="#f7fbfa" font-size="19" font-weight="400" text-anchor="start">Both read the same book</text>
+<text x="964" y="298" fill="#99ebd1" font-size="18" font-weight="700" text-anchor="end">TRUE</text>
+</g>
+</svg>

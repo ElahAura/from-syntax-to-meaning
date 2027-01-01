@@ -109,8 +109,8 @@ different sources of probability.
 | Offline report | `examples/scope_explorer.html.in` | Embedded predictions and reproducible export |
 
 This implementation adapts the binary model-vector exercise from project
-Units 12–13. The formalism was studied through Venhuizen and Brouwer's
-[Distributional Formal Semantics lecture](https://www.coli.uni-saarland.de/courses/semantics-21/lectures/ST10-DFS1_Representations.pdf)
+Units 12–13. For the mathematical background, see Venhuizen and Brouwer's
+[2022 lecture on distributional formal semantics](https://www.coli.uni-saarland.de/courses/semantics-22/lectures/ST10-DFS1_Representations.pdf)
 and Venhuizen, Hendriks, Crocker and Brouwer (2022),
 [Distributional formal semantics](https://doi.org/10.1016/j.ic.2021.104763).
 The fixed worlds, examples and diagnostics are specific to this project.

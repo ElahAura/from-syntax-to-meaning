@@ -103,6 +103,8 @@ two existentials. The current output keeps both. It ranks neither.
 | Units 7–9, composition and retrieval | `semantics/composition.py` | `tests/test_composition.py` |
 | Unit 13, controlled evaluation | `examples/check_parser.py` | `tests/test_parse_demo.py` |
 
-The grammar and examples are project-specific. The tests cover a controlled
-fragment and constructed worlds. They establish no human reading preferences
-or general English parsing accuracy.
+The running sentence also appears in Pinkal and Thater's 2010 lecture on
+Cooper storage. The [source map](source_mapping.md) identifies the relevant
+slides and describes the project's restricted retrieval procedure.
+The tests cover a controlled fragment and constructed worlds. They establish
+no human reading preferences or general English parsing accuracy.
