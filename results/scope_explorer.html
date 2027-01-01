@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every student reads a book · Scope explorer</title>
+<style>
+:root{--ink:#172f37;--muted:#53686d;--line:#d5dcd8;--green:#126954;--light:#d6eee5;--warm:#ffddad;--paper:#fcfbf6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:34px 32px}
+header,footer,.row,.legend,.score{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{border-bottom:1px solid var(--line);padding-bottom:15px}
+header span,.eyebrow{font:bold 12px/1.5 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase}
+header span:last-child{color:var(--green)}
+h1,h2,p{margin:0}h1{font:normal clamp(34px,5.2vw,60px)/1.16 Georgia,serif;letter-spacing:-.028em;margin:24px 0 10px}
+h2{font:normal 29px/1.15 Georgia,serif;letter-spacing:-.025em}
+.intro{font-size:17px;color:var(--muted);max-width:770px}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;margin:28px 0 24px;align-items:stretch}
+.select{padding:8px 0}button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:8px;transition:filter .15s}
+button:focus-visible{outline:3px solid #2468bd;outline-offset:3px}button:hover{filter:brightness(.96)}
+.axis{color:var(--muted);font-size:14px;margin:7px 0 10px}
+.grid{display:grid;grid-template-columns:1.08fr repeat(4,1fr);gap:8px;align-items:center}
+.grid span{font-size:13px;text-align:center;font-weight:520}
+.grid .left{text-align:right;padding-right:4px}
+.grid button{height:52px;display:flex;align-items:center;justify-content:center;gap:5px;font:600 15px ui-monospace,monospace}
+.grid button[aria-pressed=true]{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.neither{background:#e6e9e7;color:#46565a}.both{background:var(--light);color:#0d5040}.each{background:var(--warm);color:#7e410f}
+.legend{justify-content:flex-start;flex-wrap:wrap;gap:15px;font-size:13px;margin-top:18px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;border:1px solid #142f3820}
+.detail{background:white;border:1px solid var(--line);border-radius:16px;padding:25px 26px}
+#selected{color:var(--green);font:600 15px ui-monospace,monospace;background:var(--light);border-radius:6px;padding:4px 8px}
+.choices{margin:16px 0 18px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:8px}
+.choices button{background:#fff;border:1px solid #c6cecb;font-size:15px;padding:9px 4px;font-weight:530}
+.choices button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.choices button[aria-pressed=true]::before{content:"✓ ";color:#a8e8ce}
+.result{padding:12px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}
+.result strong{min-width:56px;text-align:center;padding:3px 6px;border-radius:4px;font-size:14px}
+#why{color:var(--muted);font-size:14px;margin:5px 0 0;min-height:42px}
+.band{background:var(--ink);color:white;border-radius:15px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;padding:24px 28px}
+.band section+section{border-left:1px solid #ffffff33;padding-left:23px}
+.band small{color:#c8dbdb;font-size:14px}.value{font:normal 32px Georgia,serif;margin:6px 0}
+#drop{color:var(--warm)}.caption{font-size:14px;color:var(--muted);margin:13px 0 25px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;color:var(--muted);font-size:13px}
+#jump{background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:5px 0;font-size:14px}
+@media(max-width:820px){main{padding:22px 18px}.layout{grid-template-columns:1fr;gap:18px;margin-top:18px}.band{grid-template-columns:1fr;gap:10px;padding:19px}.band section+section{padding:10px 0 0;border:0;border-top:1px solid #ffffff33}.detail{padding:18px}header span,.eyebrow{font-size:10px;letter-spacing:1px}.grid{gap:7px}.grid span{font-size:12px}.grid button{font-size:14px;height:43px}.intro{font-size:16px}.legend{gap:9px}footer,footer span{display:block}.value{font-size:27px}.axis{font-size:13px}h2{font-size:25px}}
+</style>
+</head>
+<body><main>
+<header><span>From Syntax to Meaning</span><span>Scope explorer</span></header>
+<h1>Every student reads a book.</h1>
+<p class="intro">Does each student read at least one book? Is there one book that both read? Choose a world or change who reads what to see when the answers differ.</p>
+<div class="layout">
+<section class="select"><div class="row"><h2>16 possible worlds</h2><button id="jump">Compare W07 and W08</button></div>
+<p class="axis">Alice’s books run down the rows. Bob’s run across the columns.</p>
+<div class="grid" id="worlds" aria-label="Choose a world"></div>
+<div class="legend"><span><i class="neither"></i>Neither true</span><span><i class="each"></i>Each only</span><span><i class="both"></i>Both true</span></div>
+</section>
+<section class="detail"><div class="row"><h2>Who reads what?</h2><span id="selected"></span></div>
+<div class="choices" id="choices"></div>
+<div aria-live="polite"><div class="result">Each student reads a book. <strong id="each"></strong></div>
+<div class="result">They share at least one book. <strong id="shared"></strong></div>
+<p id="why"></p></div></section></div>
+<div class="band">
+<section><small>Shared book across all worlds</small><div class="value" id="prior"></div><small id="priorBits"></small></section>
+<section><small>Shared book given each reads</small><div class="value" id="post"></div><small id="postBits"></small></section>
+<section><small>Reduction in surprisal</small><div class="value" id="drop"></div><small>after learning that each reads</small></section>
+</div>
+<p class="caption">All 16 worlds have equal weight. The numbers summarize the whole set and stay fixed when you select a world. They describe propositions in this model, not the probability of a reader choosing an interpretation.</p>
+<footer><span>Controlled English · Two students · Two books</span><span>Computed from parser predictions</span></footer>
+</main>
+<script id="predictions" type="application/json">[{"world_id":"W01","alice_atlas":0,"alice_dune":0,"bob_atlas":0,"bob_dune":0,"gold_each":0,"pred_each":0,"gold_shared":0,"pred_shared":0,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":0,"pred_any_pair":0,"contrast":0},{"world_id":"W02","alice_atlas":0,"alice_dune":0,"bob_atlas":1,"bob_dune":0,"gold_each":0,"pred_each":0,"gold_shared":0,"pred_shared":0,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W03","alice_atlas":0,"alice_dune":0,"bob_atlas":0,"bob_dune":1,"gold_each":0,"pred_each":0,"gold_shared":0,"pred_shared":0,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W04","alice_atlas":0,"alice_dune":0,"bob_atlas":1,"bob_dune":1,"gold_each":0,"pred_each":0,"gold_shared":0,"pred_shared":0,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W05","alice_atlas":1,"alice_dune":0,"bob_atlas":0,"bob_dune":0,"gold_each":0,"pred_each":0,"gold_shared":0,"pred_shared":0,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W06","alice_atlas":1,"alice_dune":0,"bob_atlas":1,"bob_dune":0,"gold_each":1,"pred_each":1,"gold_shared":1,"pred_shared":1,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W07","alice_atlas":1,"alice_dune":0,"bob_atlas":0,"bob_dune":1,"gold_each":1,"pred_each":1,"gold_shared":0,"pred_shared":0,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":1},{"world_id":"W08","alice_atlas":1,"alice_dune":0,"bob_atlas":1,"bob_dune":1,"gold_each":1,"pred_each":1,"gold_shared":1,"pred_shared":1,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W09","alice_atlas":0,"alice_dune":1,"bob_atlas":0,"bob_dune":0,"gold_each":0,"pred_each":0,"gold_shared":0,"pred_shared":0,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W10","alice_atlas":0,"alice_dune":1,"bob_atlas":1,"bob_dune":0,"gold_each":1,"pred_each":1,"gold_shared":0,"pred_shared":0,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":1},{"world_id":"W11","alice_atlas":0,"alice_dune":1,"bob_atlas":0,"bob_dune":1,"gold_each":1,"pred_each":1,"gold_shared":1,"pred_shared":1,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W12","alice_atlas":0,"alice_dune":1,"bob_atlas":1,"bob_dune":1,"gold_each":1,"pred_each":1,"gold_shared":1,"pred_shared":1,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W13","alice_atlas":1,"alice_dune":1,"bob_atlas":0,"bob_dune":0,"gold_each":0,"pred_each":0,"gold_shared":0,"pred_shared":0,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W14","alice_atlas":1,"alice_dune":1,"bob_atlas":1,"bob_dune":0,"gold_each":1,"pred_each":1,"gold_shared":1,"pred_shared":1,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W15","alice_atlas":1,"alice_dune":1,"bob_atlas":0,"bob_dune":1,"gold_each":1,"pred_each":1,"gold_shared":1,"pred_shared":1,"gold_all_pairs":0,"pred_all_pairs":0,"gold_any_pair":1,"pred_any_pair":1,"contrast":0},{"world_id":"W16","alice_atlas":1,"alice_dune":1,"bob_atlas":1,"bob_dune":1,"gold_each":1,"pred_each":1,"gold_shared":1,"pred_shared":1,"gold_all_pairs":1,"pred_all_pairs":1,"gold_any_pair":1,"pred_any_pair":1,"contrast":0}]</script>
+<script>
+const el = id => document.getElementById(id);
+const data = JSON.parse(el('predictions').textContent);
+const fields = ['alice_atlas','alice_dune','bob_atlas','bob_dune'];
+const opts = ['Neither','Atlas','Dune','Both'];
+const buttons = [], toggles = [];
+let current;
+function label(v, side=false){
+  const span=document.createElement('span');span.textContent=v;
+  if(side)span.className='left';el('worlds').append(span);
+}
+label('');opts.forEach(v=>label(v));
+data.forEach((row,i)=>{
+  if(i%4===0) label(opts[i/4],true);
+  const btn=document.createElement('button');
+  btn.className=row.pred_shared?'both':row.pred_each?'each':'neither';
+  btn.textContent=row.world_id;
+  btn.setAttribute('aria-label',row.world_id+', Alice '+opts[Math.floor(i/4)]+', Bob '+opts[i%4]);
+  btn.onclick=()=>select(row);
+  buttons.push(btn);el('worlds').append(btn);
+});
+['Alice','Bob'].forEach((name,i)=>{
+  const title=document.createElement('b');title.textContent=name;el('choices').append(title);
+  ['Atlas','Dune'].forEach((book,j)=>{
+    const key=fields[2*i+j],btn=document.createElement('button');
+    btn.textContent=book;btn.setAttribute('aria-label',name+' reads '+book);
+    btn.onclick=()=>select(data.find(row=>fields.every(f=>row[f]===(f===key?1-current[f]:current[f]))));
+    el('choices').append(btn);toggles.push(btn);
+  });
+});
+function select(row){
+  current=row;
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',data[i]===row));
+  toggles.forEach((b,i)=>b.setAttribute('aria-pressed',!!row[fields[i]]));
+  el('selected').textContent=row.world_id;
+  for(const k of ['each','shared']){
+    const truth=row['pred_'+k];
+    el(k).className=truth?'both':'each';el(k).textContent=truth?'True':'False';
+  }
+  const books=['Atlas','Dune'].filter((v,i)=>row[fields[i]]&&row[fields[i+2]]);
+  el('why').textContent=books.length?'Both read '+books.join(' and ')+'. The same book can satisfy both students.':row.pred_each?'Alice and Bob read different books. Neither title is shared.':'At least one student reads neither book. Both readings are false.';
+  el('jump').textContent=row.world_id==='W07'?'Compare with W08':'Compare with W07';
+}
+el('jump').onclick=()=>select(current.world_id==='W07'?data[7]:data[6]);
+const n=data.length,e=data.filter(r=>r.pred_each).length,s=data.filter(r=>r.pred_shared).length,b=data.filter(r=>r.pred_shared&&r.pred_each).length;
+function show(prefix,a,m){
+  el(prefix).textContent=a+' / '+m+'   ·   '+(100*a/m).toFixed(1)+'%';
+  el(prefix+'Bits').textContent=(-Math.log2(a/m)).toFixed(3)+' bits of surprisal';
+}
+show('prior',s,n);show('post',b,e);
+el('drop').textContent=(Math.log2(b/e)-Math.log2(s/n)).toFixed(3)+' bits';
+select(data[6]);
+</script></body></html>

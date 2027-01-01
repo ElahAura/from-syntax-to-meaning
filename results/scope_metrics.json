@@ -1,0 +1,100 @@
+{
+  "dataset": "scope_gold_16.csv",
+  "dataset_sha256": "f061836b4a495a8eff2790a878daf582d4ed72495628b2a624e3f0576e0f0df5",
+  "worlds": 16,
+  "weighting": "uniform",
+  "sentence_results": [
+    {
+      "sentence": "Every student reads a book.",
+      "expected_groups": 2,
+      "actual_groups": 2,
+      "extra_forms": [],
+      "missing": [],
+      "mismatched": [],
+      "error": null,
+      "exact": true
+    },
+    {
+      "sentence": "Every student reads every book.",
+      "expected_groups": 1,
+      "actual_groups": 1,
+      "extra_forms": [],
+      "missing": [],
+      "mismatched": [],
+      "error": null,
+      "exact": true
+    },
+    {
+      "sentence": "A student reads a book.",
+      "expected_groups": 1,
+      "actual_groups": 1,
+      "extra_forms": [],
+      "missing": [],
+      "mismatched": [],
+      "error": null,
+      "exact": true
+    }
+  ],
+  "readings": {
+    "each": {
+      "formula": "∀x.(Student(x) → ∃y.(Book(y) ∧ Reads(x, y)))",
+      "matches_reference": true,
+      "truth_correct": 16,
+      "total": 16,
+      "bits": "0000011101110111"
+    },
+    "shared": {
+      "formula": "∃y.(Book(y) ∧ ∀x.(Student(x) → Reads(x, y)))",
+      "matches_reference": true,
+      "truth_correct": 16,
+      "total": 16,
+      "bits": "0000010100110111"
+    },
+    "all_pairs": {
+      "formula": "∀x.(Student(x) → ∀y.(Book(y) → Reads(x, y)))",
+      "matches_reference": true,
+      "truth_correct": 16,
+      "total": 16,
+      "bits": "0000000000000001"
+    },
+    "any_pair": {
+      "formula": "∃x.(Student(x) ∧ ∃y.(Book(y) ∧ Reads(x, y)))",
+      "matches_reference": true,
+      "truth_correct": 16,
+      "total": 16,
+      "bits": "0111111111111111"
+    }
+  },
+  "failures": [],
+  "diagnostic_ids": [
+    "W07",
+    "W10"
+  ],
+  "shared_comparison": {
+    "parser": {
+      "overall": {
+        "correct": 16,
+        "total": 16
+      },
+      "contrasts": {
+        "correct": 2,
+        "total": 2
+      }
+    },
+    "surface_only": {
+      "overall": {
+        "correct": 14,
+        "total": 16
+      },
+      "contrasts": {
+        "correct": 0,
+        "total": 2
+      }
+    }
+  },
+  "exact_sentences": 3,
+  "required_cases": {
+    "correct": 64,
+    "total": 64
+  }
+}
